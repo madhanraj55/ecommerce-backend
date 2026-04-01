@@ -20,7 +20,7 @@ export class ProductService {
     return this.repo.find();
   }
 
-  // 📥 GET ONE (IMPORTANT)
+
   async findOne(id: number) {
     const product = await this.repo.findOne({ where: { id } });
 
@@ -31,7 +31,7 @@ export class ProductService {
     return product;
   }
 
-  // ✏ UPDATE (SAFE)
+
   async update(id: number, dto: any) {
     const product = await this.repo.findOne({ where: { id } });
 
@@ -44,7 +44,7 @@ export class ProductService {
     return this.repo.findOne({ where: { id } });
   }
 
-  // ❌ DELETE (SAFE)
+
   async delete(id: number) {
     const product = await this.repo.findOne({ where: { id } });
 

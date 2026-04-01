@@ -11,7 +11,7 @@ import { UserModule } from 'src/user/user.module';
     UserModule,
     PassportModule,
     JwtModule.register({
-      secret: 'SECRET_KEY', // later move to .env
+      secret: 'SECRET_KEY', 
       signOptions: { expiresIn: '1d' },
     }),
   ],

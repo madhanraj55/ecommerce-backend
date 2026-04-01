@@ -14,7 +14,7 @@ export class User {
   username: string;
 
   @Column({ unique: true })
-  email: string;   // ✅ ADD THIS
+  email: string; 
 
   @Column()
   password: string;

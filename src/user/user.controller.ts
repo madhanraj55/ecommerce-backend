@@ -21,14 +21,12 @@ import { Req } from '@nestjs/common';
 export class UserController {
   constructor(private userService: UserService) {}
 
-  // 👑 CREATE USER public by any one
 
   @Post('register')
   create(@Body() dto: CreateUserDto) {
     return this.userService.create(dto);
   }
 
-  // 👑 GET ALL USERS (ADMIN ONLY)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @Get()
@@ -36,7 +34,7 @@ export class UserController {
     return this.userService.findAll();
   }
 
-  // 👑 GET USER BY ID (ADMIN ONLY)
+ 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @Get(':id')
@@ -44,7 +42,7 @@ export class UserController {
     return this.userService.findOne(id);
   }
 
-    // 👑 UPDATE USER (ADMIN ONLY)
+
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin', 'user')
   @Patch(':id')

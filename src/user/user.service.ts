@@ -14,11 +14,9 @@ import { CreateUserDto } from 'src/dto/create-user.dto';
 @Injectable()
 export class UserService {
   constructor(
-    @InjectRepository(User)
-    private repo: Repository<User>,
-  ) {}
+    @InjectRepository(User)private repo: Repository<User>,) {}
 
-  // 🌐 REGISTER
+
   async create(dto: CreateUserDto) {
     const hashedPassword = await bcrypt.hash(dto.password, 10);
 
@@ -32,7 +30,7 @@ export class UserService {
     return this.sanitize(await this.repo.save(user));
   }
 
-  // 👑 ADMIN
+
   async findAll() {
     const users = await this.repo.find();
     return users.map((user) => this.sanitize(user));
@@ -48,7 +46,7 @@ export class UserService {
     return this.sanitize(user);
   }
 
-  // 🔐 UPDATE (ADMIN + OWN USER)
+
   async update(id: number, dto: UpdateUserDto, currentUser: any) {
   const user = await this.repo.findOne({ where: { id } });
 
@@ -56,7 +54,7 @@ export class UserService {
     throw new NotFoundException(`User with id ${id} not found`);
   }
 
-  // 🔒 Only admin OR owner
+
   if (currentUser.role !== 'admin' && currentUser.id !== id) {
     throw new ForbiddenException('You can update only your account');
   }
@@ -65,7 +63,6 @@ export class UserService {
 
   let updateData: any = { ...rest };
 
-  // 🔐 hash password
   if (password) {
     updateData.password = await bcrypt.hash(password, 10);
   }
@@ -77,7 +74,7 @@ export class UserService {
   return this.sanitize(updatedUser);
 }
 
-  // 🔐 DELETE (ADMIN + OWN USER)
+
   async remove(id: number, currentUser: any) {
     const user = await this.repo.findOne({ where: { id } });
 
@@ -85,12 +82,12 @@ export class UserService {
       throw new NotFoundException(`User with id ${id} not found`);
     }
 
-    // 🔒 Only admin OR owner
+
     if (currentUser.role !== 'admin' && currentUser.id !== id) {
       throw new ForbiddenException('You can delete only your account');
     }
 
-    // 🚨 IMPORTANT: Admin cannot delete own account
+ 
     if (currentUser.role === 'admin' && currentUser.id === id) {
       throw new ForbiddenException('Admin cannot delete their own account');
     }
@@ -103,7 +100,7 @@ export class UserService {
     };
   }
 
-  // 🔍 helpers
+
   findByUsername(username: string) {
     return this.repo.findOne({ where: { username } });
   }
@@ -112,7 +109,7 @@ export class UserService {
     return this.repo.findOne({ where: { email } });
   }
 
-  // 🔐 hide password
+
   private sanitize(user: User) {
     const { password, ...safeUser } = user;
     return safeUser;

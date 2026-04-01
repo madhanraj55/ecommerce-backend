@@ -20,12 +20,12 @@ export class AuthController {
     try {
       const { email, password } = body;
 
-      // ❌ Validate input manually
+  
       if (!email || !password) {
         throw new BadRequestException('Email and password are required');
       }
 
-      // 🔐 Call service
+
       const result = await this.authService.login(email, password);
 
       if (!result) {
@@ -34,7 +34,7 @@ export class AuthController {
 
       return result;
     } catch (error) {
-      // 🧠 rethrow NestJS errors properly
+  
       throw error;
     }
   }

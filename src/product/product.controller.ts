@@ -19,21 +19,21 @@ import { Roles } from 'src/guards/roles.decorator';
 export class ProductController {
   constructor(private productService: ProductService) {}
 
-  // ✅ GET ALL (user + admin)
+
   @UseGuards(JwtAuthGuard)
   @Get()
   getAll() {
     return this.productService.findAll();
   }
 
-  // ✅ GET BY ID (FIXED)
+
   @UseGuards(JwtAuthGuard)
   @Get(':id')
   getOne(@Param('id') id: string) {
     return this.productService.findOne(+id);
   }
 
-  // 🔒 ADMIN ONLY - CREATE
+  
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @Post()
@@ -41,7 +41,6 @@ export class ProductController {
     return this.productService.create(dto);
   }
 
-  // 🔒 ADMIN ONLY - UPDATE
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @Patch(':id')
@@ -49,7 +48,7 @@ export class ProductController {
     return this.productService.update(+id, dto);
   }
 
-  // 🔒 ADMIN ONLY - DELETE
+
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   @Delete(':id')

@@ -20,7 +20,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
 
     const token = authHeader.split(' ')[1];
 
-    // 🔥 IMPORTANT: Check blacklist
+
     if (tokenBlacklist.has(token)) {
       throw new UnauthorizedException('Token is logged out');
     }
